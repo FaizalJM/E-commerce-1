@@ -11,7 +11,7 @@ function shows(product) {
         <img src="${product.image}" alt="${product.title}">
      </div>
         <h3>${product.title}</h3>
-        <p>${product.price} MT</p>
+        <p>${product.price} $</p>
         <p>${product.category}</p>
         <button data-id="${product.id}">Add</button>
     </div> `
@@ -33,12 +33,24 @@ function showModal(product) {
 }
 
 
+function skeletonCards(n) {
+  return Array.from({ length: n }, () => `
+    <div class="produ001 skeleton-card">
+      <div class="img-wrap skeleton"></div>
+      <div class="skeleton skeleton-line"></div>
+      <div class="skeleton skeleton-line short"></div>
+      <div class="skeleton skeleton-price"></div>
+      <div class="skeleton skeleton-btn"></div>
+    </div>
+  `).join("");
+}
+
+
 
 let productC = document.getElementById("product")
 let search = document.getElementById("search")
 let filCtg = document.getElementById("filCtg")
-let order =
-    document.getElementById("order")
+let order = document.getElementById("order")
 
 
 
@@ -46,8 +58,10 @@ let order =
 
 
 async function start() {
-    productC.innerHTML = `<div class="spinner"></div>`;
+    productC.innerHTML = skeletonCards(10) ;
 
+
+    
     let products = await findproducts();
 
     if (products.length === 0) {

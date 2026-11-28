@@ -4,133 +4,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopFlow - Modern Store</title>
-  <link rel="stylesheet" href="style.css">
+  <title>ShopFlow - Modern E-Commerce Store</title>
+  
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
   <script type="module" src="script.js" defer></script>
 </head>
 
 <body>
   
+ 
   <header class="header">
     <div class="header-content">
+      <!-- Marca / Logo -->
       <div class="brand">
-        
-        
-     
-            
-            
-            <img src="/1789073044791.png" alt="ShopFlow Logo" class="logo" onerror="this.style.display='none'">
-            <span class="brand-text">Shop<span>Flow</span></span>
-          </div>
-          <a href="#cart" class="cart-trigger" id="cartTrigger">
-            🛒 Cart <span class="badge" id="cartCount">0</span>
-          </a>
+        <div class="logo-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <span class="brand-text">Shop<span>Flow</span></span>
       </div>
+
       
-      
-      
-      
-      
-      
-      
-         
+      <div class="header-controls">
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input type="text" id="search" placeholder="Search products, headphones, smartwatches..." aria-label="Search products">
+        </div>
+      </div>
+
+      <!-- Botão do Carrinho -->
+      <a href="#cart" class="cart-trigger" id="cartTrigger" aria-label="View shopping cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="21" r="1"></circle>
+          <circle cx="19" cy="21" r="1"></circle>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+        </svg>
+        <span>Cart</span>
+        <span class="badge" id="cartCount">0</span>
+      </a>
+    </div>
   </header>
   
   <div class="cart-overlay" id="cartOverlay"></div>
   
-  
-  
   <main class="all">
-    
-    
-    
-    
+    <!-- Barra de Filtros e Selects (Controls Panel) -->
     <section class="controls-panel">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search" placeholder="Search products, headphones, smartwatches..." aria-label="Search products">
+      <!-- Lado Esquerdo: Pílulas Rápidas de Categorias -->
+      <div class="filters-pills">
+        <span class="filter-caption">FILTER:</span>
+        <button type="button" class="filter-chip active" data-category="all">All Items</button>
+        <button type="button" class="filter-chip" data-category="men's clothing">Men's Clothing</button>
+        <button type="button" class="filter-chip" data-category="jewelery">Jewelry</button>
+        <button type="button" class="filter-chip" data-category="electronics">Electronics</button>
       </div>
-      
-      
-      
-      
-      
-      
-      
-      <div class="filters-group">
-        <select id="filCtg" aria-label="Filter by category">
-          <option value="alot of">All categories</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Audio & Sound">Audio & Sound</option>
-          <option value="Accessories">Accessories</option>
-          <option value="Home & Design">Home & Design</option>
-          <option value="Wearables">Wearables</option>
-        </select>
-        
-        
-        
-        
-        
-        <select id="order" aria-label="Sort by price">
-          <option value="">Sort by price</option>
-          <option value="asc">Price: Low to High</option>
-          <option value="desc">Price: High to Low</option>
-        </select>
+
+      <!-- Lado Direito: Selects na Barra de Ferramentas -->
+      <div class="controls-selects">
+        <!-- Select de Categorias -->
+        <div class="select-wrapper">
+          <select id="filCtg" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="men's clothing">Men's Clothing</option>
+            <option value="jewelery">Jewelry</option>
+            <option value="electronics">Electronics</option>
+          </select>
+        </div>
+
+        <!-- Select de Ordenação por Preço -->
+        <div class="select-wrapper">
+          <select id="order" aria-label="Sort by price">
+            <option value="">Sort by price</option>
+            <option value="asc">Price: Low to High</option>
+            <option value="desc">Price: High to Low</option>
+          </select>
+        </div>
       </div>
     </section>
     
-    
-    
-    
+    <!-- Grade de Produtos e Carrinho -->
     <div class="store-layout">
-      
       <section class="products-section">
-        <h2 class="section-title">Our Products</h2>
-        <div id="product" class="products-container">
+        <div class="section-title-wrap">
+          <div>
+            <h2 class="section-title">Our Products</h2>
+            <p class="section-subtitle">Explore our handpicked quality collection</p>
+          </div>
+          <span class="item-counter" id="itemCounter">Showing 8 items</span>
         </div>
+
+        <!-- Grade de Produtos preenchida dinamicamente -->
+        <div id="product" class="products-container"></div>
       </section>
       
-      
-      
-      
-      
+      <!-- Drawer / Gaveta do Carrinho -->
       <aside class="cart-section" id="cartSection">
         <div class="cart-card">
           <div class="cart-header">
             <h3>Your Cart</h3>
             <span class="cart-items-tag" id="cartItemsTag">0 items</span>
-              <button id="closeCart" class="close-cart">✕</button>
+            <button id="closeCart" class="close-cart" aria-label="Close cart">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
           </div>
           
           <div id="cart" class="cart-items-list">
-            
             <div class="empty-cart-msg">Your cart is empty right now.</div>
           </div>
           
           <div class="cart-footer">
             <div class="total-row">
               <span class="total-label">Order Total:</span>
-              <p id="totally" class="total-value">$0.00</p>
+              <p id="totally" class="total-value">0.00 $</p>
             </div>
-            <button type="button" class="btn-checkout" id="btnCheckout">Checkout</button>
+            <button type="button" class="btn-checkout" id="btnCheckout">Proceed to Checkout</button>
           </div>
         </div>
       </aside>
-      
-      
-      
     </div>
   </main>
+
+  <!-- Modal de Detalhes do Produto -->
   <div class="product-modal-overlay" id="productModalOverlay"></div>
+  <div class="product-modal" id="productModal">
+    <button id="closeModal" class="close-cart" aria-label="Close modal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div id="productModalContent"></div>
+  </div>
 
-<div class="product-modal" id="productModal">
-  <button id="closeModal" class="close-cart">✕</button>
-  <div id="productModalContent"></div>
-</div>
 </body>
-
 </html>
+
