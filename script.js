@@ -1,5 +1,5 @@
 import { addCart, cart, loadCart, removeProduct, decrease,increase } from './cart.js';
-import { findproducts } from './api.js';
+import { findproducts } from './API.js';
 
 
 
