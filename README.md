@@ -21,3 +21,6 @@ Open the folder in VS Code and run `index.html` with the **Live Server** extensi
 ## Author
 
 Faizal Jamal
+
+## Live demo
+https://faizaljm.github.io/E-commerce-1/
