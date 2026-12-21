@@ -1,26 +1,26 @@
 # 🛍️ ShopFlow — E-Commerce Web Application
 
-\<p align="center">
-&#x20; A modern and responsive e-commerce application built with Vanilla JavaScript, featuring dynamic product data, interactive shopping cart, search, filtering and sorting.
-\</p>
+<p align="center">
+  A modern and responsive e-commerce application built with Vanilla JavaScript, featuring dynamic product data, an interactive shopping cart, search, filtering and sorting.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?logo=html5\&logoColor=white)" alt="HTML5">
-&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?logo=css3\&logoColor=white)" alt="CSS3">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript\&logoColor=black)" alt="JavaScript">
-&#x20; \<img src="[https://img.shields.io/badge/API-FakeStoreAPI-orange](https://img.shields.io/badge/API-FakeStoreAPI-orange)" alt="FakeStoreAPI">
-&#x20; \<img src="[https://img.shields.io/badge/Status-Frontend%20Version-blue](https://img.shields.io/badge/Status-Frontend%20Version-blue)" alt="Project Status">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/API-FakeStoreAPI-orange" alt="FakeStoreAPI">
+  <img src="https://img.shields.io/badge/Status-Frontend%20Version-blue" alt="Project Status">
+</p>
 
 ---
 
 ## 🌐 Live Demo
 
-\<p align="center">
-&#x20; \<a href="[https://faizaljm.github.io/E-commerce-1/](https://faizaljm.github.io/E-commerce-1/)">
-&#x20;   \<strong>Explore ShopFlow →\</strong>
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://faizaljm.github.io/E-commerce-1/">
+    <strong>Explore ShopFlow →</strong>
+  </a>
+</p>
 
 ## 📖 About the Project
 
@@ -31,7 +31,6 @@ The application allows users to explore products retrieved from an external API,
 The project was built with a modular JavaScript architecture, separating API communication, cart management and application logic into independent modules.
 
 This is the current front-end version of the project. Future development will focus on backend integration, database management and server-side functionality to evolve ShopFlow into a complete full-stack e-commerce application.
-
 
 ## 📸 Preview
 
@@ -69,25 +68,25 @@ This is the current front-end version of the project. Future development will fo
 
 ## 🛠️ Tech Stack
 
-| Technology         | Purpose                                          |
-| ------------------ | ------------------------------------------------ |
-| HTML5              | Application structure                            |
-| CSS3               | Responsive styling, Grid, Flexbox and animations |
-| JavaScript ES6+    | Application logic and interactivity              |
-| JavaScript Modules | Code organization using import and export        |
-| Fetch API          | Retrieving external product data                 |
-| FakeStoreAPI       | Product information                              |
-| Local Storage      | Persistent shopping cart                         |
-| Git & GitHub       | Version control and project hosting              |
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Responsive styling, Grid, Flexbox and animations |
+| JavaScript ES6+ | Application logic and interactivity |
+| JavaScript Modules | Code organization using import and export |
+| Fetch API | Retrieving external product data |
+| FakeStoreAPI | Product information |
+| Local Storage | Persistent shopping cart |
+| Git & GitHub | Version control and project hosting |
 
 ## ⚙️ How It Works
 
 ShopFlow uses separate JavaScript modules to organize its functionality.
 
-| Module      | Responsibility                                              |
-| ----------- | ----------------------------------------------------------- |
-| `api.js`    | Fetches product information from the external API           |
-| `cart.js`   | Handles cart operations and Local Storage                   |
+| Module | Responsibility |
+|---|---|
+| `api.js` | Fetches product information from the external API |
+| `cart.js` | Handles cart operations and Local Storage |
 | `script.js` | Controls application logic, rendering and user interactions |
 
 ### Application Workflow
@@ -129,20 +128,20 @@ Instead of attaching separate event listeners to every button, events are handle
 
 Building ShopFlow involved debugging real issues and making architectural decisions.
 
-| Challenge                                                  | Solution                                                                   |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Product names displayed as `undefined`                     | Updated the property reference from `name` to the API's `title` field      |
-| Product data was unavailable when rendering started        | Used `async/await` to wait for the API response                            |
-| Dynamically generated buttons did not respond              | Implemented event delegation                                               |
-| Clicks on SVG icons did not trigger the expected action    | Used `event.target.closest()` to identify the parent button                |
-| JavaScript variables were inaccessible outside their block | Corrected variable scope and block structure                               |
-| Missing HTML elements caused `addEventListener` errors     | Added the required elements and checked selectors                          |
-| Cart event listeners were being registered repeatedly      | Separated cart event handling from product event handling                  |
-| Saved cart data could not be restored correctly            | Updated the existing cart array instead of reassigning an imported binding |
-| Product images had inconsistent dimensions                 | Used fixed image containers and `object-fit: contain`                      |
-| Loading spinner did not occupy the full grid               | Used `grid-column: 1 / -1` and later introduced skeleton loading           |
-| Logo path failed on another development environment        | Replaced the root-relative path with a relative path                       |
-| Placeholder image service stopped working                  | Replaced the placeholder source and later used real API images             |
+| Challenge | Solution |
+|---|---|
+| Product names displayed as `undefined` | Updated the property reference from `name` to the API's `title` field |
+| Product data was unavailable when rendering started | Used `async/await` to wait for the API response |
+| Dynamically generated buttons did not respond | Implemented event delegation |
+| Clicks on SVG icons did not trigger the expected action | Used `event.target.closest()` to identify the parent button |
+| JavaScript variables were inaccessible outside their block | Corrected variable scope and block structure |
+| Missing HTML elements caused `addEventListener` errors | Added the required elements and checked selectors |
+| Cart event listeners were being registered repeatedly | Separated cart event handling from product event handling |
+| Saved cart data could not be restored correctly | Updated the existing cart array instead of reassigning an imported binding |
+| Product images had inconsistent dimensions | Used fixed image containers and `object-fit: contain` |
+| Loading spinner did not occupy the full grid | Used `grid-column: 1 / -1` and later introduced skeleton loading |
+| Logo path failed on another development environment | Replaced the root-relative path with a relative path |
+| Placeholder image service stopped working | Replaced the placeholder source and later used real API images |
 
 ## 📈 Development Journey
 
@@ -201,10 +200,8 @@ E-commerce-1/
 ├── index.html
 ├── style.css
 ├── script.js
-├── api.js
+├── APi.js
 ├── cart.js
-├── product.js
-├── logo.png
 └── README.md
 ```
 
@@ -259,6 +256,10 @@ Aspiring Full Stack Developer | Learning by Building.
 
 ---
 
-\<p align="center">   \<strong>Building practical projects, solving real problems and growing as a developer.\</strong> \</p>
+<p align="center">
+  <strong>Building practical projects, solving real problems and growing as a developer.</strong>
+</p>
 
-\<p align="center">   ⭐ ShopFlow — From Front-end to Full Stack. \</p>
+<p align="center">
+  ⭐ ShopFlow — From Front-end to Full Stack.
+</p>
