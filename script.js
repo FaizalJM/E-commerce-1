@@ -71,7 +71,35 @@ async function start() {
 
     productC.innerHTML = products.map(product => shows(product)).join("")
 
-    
+    let filterChips = document.querySelectorAll(".filter-chip");
+
+filterChips.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        let category = button.dataset.category;
+
+        let filtered;
+
+        if (category === "all") {
+            filtered = products;
+        } else {
+            filtered = products.filter(function(product) {
+                return product.category === category;
+            });
+        }
+
+        productC.innerHTML = filtered.map(product => shows(product)).join("");
+
+        filterChips.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+    });
+
+});
 
     
     
